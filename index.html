@@ -1,35 +1,48 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="tr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Filmizle Demo</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090a10">
+  <meta name="description" content="Filmizle — film ve dizileri keşfetmek için modern bir demo.">
+  <title>Filmizle — İzleyecek bir şey bul</title>
+  <link rel="preconnect" href="https://image.tmdb.org">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
 </head>
 <body>
-    <header>
-        <h1>Filmizle - Film İzleme Sitesi Demo</h1>
-        <p>Bu demo, Filmizle projesinin nasıl bir site olabileceğini gösterir.</p>
-    </header>
-    <section id="movie-list">
-        <h2>Popüler Filmler</h2>
-        <ul>
-            <li>
-                <img src="https://via.placeholder.com/150x220?text=Film+1" alt="Film 1">
-                <strong>Film 1</strong> - Aksiyon, 2023
-            </li>
-            <li>
-                <img src="https://via.placeholder.com/150x220?text=Film+2" alt="Film 2">
-                <strong>Film 2</strong> - Drama, 2022
-            </li>
-            <li>
-                <img src="https://via.placeholder.com/150x220?text=Film+3" alt="Film 3">
-                <strong>Film 3</strong> - Komedi, 2021
-            </li>
-        </ul>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="Filmizle ana sayfa"><span class="brand-mark">F</span>filmizle<span class="brand-dot">.</span></a>
+    <nav class="main-nav" aria-label="Ana menü">
+      <a class="active" href="#kesfet">Keşfet</a><a href="#kesfet" data-nav-filter="movie">Filmler</a><a href="#kesfet" data-nav-filter="tv">Diziler</a>
+    </nav>
+    <div class="top-actions"><button class="icon-button" id="favorites-toggle" type="button" aria-label="Favorilerim" title="Favorilerim">♡<span class="favorite-count" id="favorite-count">0</span></button><button class="settings-button" id="settings-open" type="button"><span aria-hidden="true">⚙</span><span>API ayarları</span></button></div>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-image" role="img" aria-label="Sinematik gece manzarası"></div>
+      <div class="hero-shade"></div>
+      <div class="hero-content"><div class="eyebrow"><span class="live-dot"></span> KENDİ HİKÂYENİ BUL</div>
+        <h1 id="hero-title">Bir sonraki<br><span>favorin</span> burada.</h1>
+        <p>Binlerce film ve dizi arasından sana en uygun olanı keşfet. İyi seyirler, iyi keşifler.</p>
+        <a class="primary-button" href="#kesfet">Keşfetmeye başla <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="hero-note"><span>✦</span> Bu akşam ne izlesek?</div>
     </section>
-    <footer>
-        <p>© 2026 Filmizle Demo. Tüm hakları saklıdır.</p>
-    </footer>
+
+    <section class="catalog section-wrap" id="kesfet" aria-labelledby="catalog-title">
+      <div class="section-heading"><div><div class="eyebrow muted-eyebrow">SENİN İÇİN SEÇTİK</div><h2 id="catalog-title">Şimdi keşfet</h2></div><div class="catalog-tools"><label class="search-box"><span aria-hidden="true">⌕</span><input id="search-input" type="search" placeholder="Film veya dizi ara..." autocomplete="off" aria-label="Film veya dizi ara"></label></div></div>
+      <div class="filter-row"><div class="chips" role="group" aria-label="Tür filtresi"><button class="chip selected" data-genre="all" type="button">Tümü</button><button class="chip" data-genre="movie" type="button">Filmler</button><button class="chip" data-genre="tv" type="button">Diziler</button><button class="chip" data-genre="action" type="button">Aksiyon</button><button class="chip" data-genre="drama" type="button">Dram</button><button class="chip" data-genre="comedy" type="button">Komedi</button></div><span class="source-label" id="source-label"><span class="source-dot"></span> Demo içerik</span></div>
+      <div class="status-message" id="status-message" role="status" aria-live="polite" hidden></div>
+      <div class="movie-grid" id="movie-grid" aria-live="polite"></div>
+      <div class="empty-state" id="empty-state" hidden><span>⌕</span><h3>Burada henüz bir şey yok</h3><p>Aramanı veya filtrelerini değiştirmeyi dene.</p></div>
+    </section>
+    <section class="api-banner section-wrap"><div class="api-icon">⌘</div><div><strong>Kendi kataloğunu bağla</strong><p>TMDB API anahtarınla güncel film ve dizi verilerini getir.</p></div><button class="text-button" id="banner-settings" type="button">API ayarlarını aç <span>→</span></button></section>
+  </main>
+  <footer class="footer"><a class="brand small-brand" href="#top"><span class="brand-mark">F</span>filmizle<span class="brand-dot">.</span></a><span>Keşfet, listene ekle, keyfine bak.</span><span class="footer-note">Filmizle bir arayüz demosudur.</span></footer>
+
+  <dialog class="modal" id="settings-dialog" aria-labelledby="settings-title"><form method="dialog" class="modal-close-wrap"><button class="close-button" aria-label="Kapat">×</button></form><div class="modal-content"><div class="eyebrow muted-eyebrow">KİŞİSELLEŞTİR</div><h2 id="settings-title">Bağlantı ayarları</h2><p>TMDB API Read Access Token girerek katalogu güncel verilerle kullanabilirsin. Boş bırakırsan demo içerik gösterilir.</p><label class="field-label" for="api-key">TMDB API Read Access Token</label><input class="api-input" id="api-key" type="password" placeholder="eyJhbGciOi..." autocomplete="off"><label class="remember-row"><input type="checkbox" id="remember-key" checked><span>Bu cihazda hatırla</span></label><div class="security-note">ⓘ Token yalnızca bu tarayıcıda saklanır. Gerçek bir yayında anahtarını sunucu tarafında güvenli bir proxy ile kullan.</div><div class="modal-actions"><button class="secondary-button" id="clear-key" type="button">Demo moduna dön</button><button class="primary-button" id="save-key" type="button">Kaydet ve bağlan</button></div><p class="form-feedback" id="settings-feedback" role="status"></p></div></dialog>
+  <dialog class="modal detail-modal" id="detail-dialog" aria-label="İçerik detayları"><form method="dialog" class="modal-close-wrap"><button class="close-button" aria-label="Kapat">×</button></form><div id="detail-content"></div></dialog>
 </body>
 </html>
