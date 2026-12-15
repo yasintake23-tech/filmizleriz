@@ -1,0 +1,10 @@
+{
+  "name": "filmizleriz",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "check": "node --check src/app.js && node --check src/pages/pages.js && node --check src/services/catalog-service.js"
+  }
+}
